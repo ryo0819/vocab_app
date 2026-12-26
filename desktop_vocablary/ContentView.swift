@@ -111,7 +111,14 @@ struct ContentView: View {
             explanationOpacity = 0
         }
 
-        try? await Task.sleep(for: .seconds(fadeOutDuration + pauseBetweenCycles))
+        try? await Task.sleep(for: .seconds(fadeOutDuration))
+
+        // 単語が消えている間にバーを満タンへ戻しておく。
+        // 次のサイクルの先頭で「1 に戻す → 0 へアニメーション」を同じ更新内で行うと、
+        // 直前の値が 0 のままなので変化なしと見なされ、2語目以降のバーが動かないため。
+        barProgress = 1
+
+        try? await Task.sleep(for: .seconds(pauseBetweenCycles))
     }
 }
 
